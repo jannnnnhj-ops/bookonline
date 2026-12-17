@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель директора - Книга Онлайн</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #4a6491 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo h1 {
+            font-size: 28px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-badge {
+            background: rgba(255,255,255,0.15);
+            padding: 10px 20px;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+        }
+
+        .btn-logout {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-logout:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 30px;
+        }
+
+        .welcome-section {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border-left: 6px solid #ffd700;
+        }
+
+        .welcome-section h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 32px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .welcome-section p {
+            color: #7f8c8d;
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .action-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 2px solid transparent;
+            text-align: center;
+        }
+
+        .action-card:hover {
+            transform: translateY(-8px);
+            border-color: #3498db;
+            box-shadow: 0 15px 30px rgba(52, 152, 219, 0.15);
+        }
+
+        .action-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .action-card h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 22px;
+        }
+
+        .action-card p {
+            color: #7f8c8d;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .users-management {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .section-header h2 {
+            color: #2c3e50;
+            font-size: 26px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(52, 152, 219, 0.3);
+        }
+
+        .btn-pdf {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-left: 15px;
+        }
+
+        .btn-pdf:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(231, 76, 60, 0.3);
+        }
+
+        .users-table-container {
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid #e0e0e0;
+            margin-bottom: 30px;
+        }
+
+        .users-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1100px;
+        }
+
+        .users-table th {
+            background: #f8f9fa;
+            padding: 18px;
+            text-align: left;
+            font-weight: 600;
+            color: #2c3e50;
+            border-bottom: 2px solid #e0e0e0;
+            font-size: 15px;
+        }
+
+        .users-table td {
+            padding: 18px;
+            border-bottom: 1px solid #f0f0f0;
+            vertical-align: middle;
+        }
+
+        .users-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .users-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .status-badge {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-block;
+            min-width: 100px;
+            text-align: center;
+        }
+
+        .status-active {
+            background: #d5f4e6;
+            color: #27ae60;
+            border: 1px solid #a3e9c4;
+        }
+
+        .status-inactive {
+            background: #fde8e8;
+            color: #e74c3c;
+            border: 1px solid #f9c6c6;
+        }
+
+        .role-badge {
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-block;
+            min-width: 100px;
+            text-align: center;
+        }
+
+        .role-director {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+
+        .role-manager {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        .role-client {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .role-warehouse {
+            background: #f3e5f5;
+            color: #7b1fa2;
+            border: 1px solid #e1bee7;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn-edit, .btn-delete, .btn-toggle {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            min-width: 120px;
+            justify-content: center;
+        }
+
+        .btn-edit {
+            background: #3498db;
+            color: white;
+        }
+
+        .btn-edit:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        .btn-edit:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-delete {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+        }
+
+        .btn-delete:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-toggle {
+            background: #2ecc71;
+            color: white;
+        }
+
+        .btn-toggle:hover {
+            background: #27ae60;
+            transform: translateY(-2px);
+        }
+
+        .btn-toggle:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            border-top: 4px solid #3498db;
+        }
+
+        .stat-number {
+            font-size: 42px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: #7f8c8d;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 20px 30px;
+            border-radius: 12px;
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            z-index: 1002;
+            animation: slideIn 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            min-width: 300px;
+            max-width: 400px;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .notification-success {
+            background: linear-gradient(135deg, #27ae60 0%, #219653 100%);
+            border-left: 5px solid #155724;
+        }
+
+        .notification-error {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            border-left: 5px solid #721c24;
+        }
+
+        .notification-info {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            border-left: 5px solid #0c5460;
+        }
+
+        @media (max-width: 768px) {
+            .header-content, .container {
+                padding: 0 20px;
+            }
+            
+            .quick-actions {
+                grid-template-columns: 1fr;
+            }
+            
+            .welcome-section {
+                padding: 25px;
+            }
+            
+            .section-header {
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
+            }
+            
+            .users-management {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <h1>👑 Панель директора</h1>
+            </div>
+            <div class="user-info">
+                <div class="user-badge" id="currentUserBadge">
+                    <span>👤 Загрузка...</span>
+                </div>
+                <button class="btn-logout" onclick="logout()">
+                    <span>🚪</span> Выход
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <div class="container">
+        <!-- Приветственная секция -->
+        <section class="welcome-section">
+            <h2>Добро пожаловать, <span id="userName">Директор</span>!</h2>
+            <p>Вы находитесь в панели суперадминистратора системы "Книга Онлайн".</p>
+            <p>У вас есть полный доступ к управлению пользователями, аналитике и отчетности.</p>
+            <p id="currentTime" style="margin-top: 15px; font-size: 14px; color: #95a5a6;">Текущее время: загрузка...</p>
+        </section>
+
+        <!-- Быстрые действия -->
+        <div class="quick-actions">
+            <div class="action-card" onclick="manageUsers()">
+                <div class="action-icon">👥</div>
+                <h3>Управление пользователями</h3>
+                <p>Добавление, редактирование и удаление пользователей системы</p>
+            </div>
+            
+            <div class="action-card" onclick="downloadReport()">
+                <div class="action-icon">📊</div>
+                <h3>Аналитика и отчеты</h3>
+                <p>Скачать детальный отчет в формате PDF</p>
+            </div>
+        </div>
+
+        <!-- Управление пользователями -->
+        <section class="users-management">
+            <div class="section-header">
+                <h2>👥 Управление пользователями системы</h2>
+                <div>
+                    <button class="btn-primary" onclick="openAddUserModal()">
+                        <span>➕</span> Добавить пользователя
+                    </button>
+                </div>
+            </div>
+
+            <div class="users-table-container">
+                <table class="users-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Логин</th>
+                            <th>Имя и Фамилия</th>
+                            <th>Email</th>
+                            <th>Роль</th>
+                            <th>Статус</th>
+                            <th>Дата регистрации (UTC+7)</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTableBody">
+                        <tr>
+                            <td colspan="8" style="text-align: center; padding: 50px;">
+                                <div style="color: #7f8c8d; font-size: 16px;">Загрузка пользователей...</div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Статистика пользователей -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalUsers">0</div>
+                    <div class="stat-label">Всего пользователей</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="activeUsers">0</div>
+                    <div class="stat-label">Активных</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="managerUsers">0</div>
+                    <div class="stat-label">Менеджеров</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="warehouseUsers">0</div>
+                    <div class="stat-label">Складских работников</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Модальные окна -->
+    <div id="userModal" class="modal" style="display: none; position: fixed; z-index: 1001; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); align-items: center; justify-content: center; padding: 20px;">
+        <div class="modal-content" style="background: white; border-radius: 20px; padding: 40px; width: 90%; max-width: 600px; box-shadow: 0 25px 50px rgba(0,0,0,0.2); position: relative; max-height: 90vh; overflow-y: auto;">
+            <button class="close" onclick="closeUserModal()" style="position: absolute; top: 20px; right: 20px; font-size: 32px; cursor: pointer; color: #7f8c8d; transition: color 0.3s; background: none; border: none; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 50%;">&times;</button>
+            <div class="modal-header" style="margin-bottom: 30px;">
+                <h3 id="modalTitle" style="color: #2c3e50; font-size: 24px; display: flex; align-items: center; gap: 10px;">👤 Добавить пользователя</h3>
+            </div>
+            
+            <form id="userForm" onsubmit="event.preventDefault(); saveUser();">
+                <input type="hidden" id="userId">
+                
+                <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin-bottom: 25px;">
+                    <div class="form-group">
+                        <label for="userLogin" style="display: block; margin-bottom: 10px; color: #2c3e50; font-weight: 600; font-size: 15px;">Логин <span style="color: #e74c3c;">*</span></label>
+                        <input type="text" id="userLogin" class="form-control" style="width: 100%; padding: 14px 18px; border: 2px solid #e0e0e0; border-radius: 10px; font-size: 16px; transition: all 0.3s; background: white;" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="userPassword" style="display: block; margin-bottom: 10px; color: #2c3e50; font-weight: 600; font-size: 15px;">Пароль <span style="color: #e74c3c;">*</span></label>
+                        <input type="password" id="userPassword" class="form-control" style="width: 100%; padding: 14px 18px; border: 2px solid #e0e0e0; border-radius: 10px; font-size: 16px; transition: all 0.3s; background: white;" required>
+                    </div>
+                </div>
+                
+                <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin-bottom: 25px;">
+                    <div class="form-group">
+                        <label for="userFirstName" style="display: block; margin-bottom: 10px; color: #2c3e50; font-weight: 600; font-size: 15px;">Имя <span style="color: #e74c3c;">*</span></label>
+                        <input type="text" id="userFirstName" class="form-control" style="width: 100%; padding: 14px 18px; border: 2px solid #e0e0e0; border-radius: 10px; font-size: 16px; transition: all 0.3s; background: white;" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="userLastName" style="display: block; margin-bottom: 10px; color: #2c3e50; font-weight: 600; font-size: 15px;">Фамилия <span style="color: #e74c3c;">*</span></label>
+                        <input type="text" id="userLastName" class="form-control" style="width: 100%; padding: 14px 18px; border: 2px solid #e0e0e0; border-radius: 10px; font-size: 16px; transition: all 0.3s; background: white;" required>
+                    </div>
+                </div>
+                
+                <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin-bottom: 25px;">
+                    <div class="form-group">
+                        <label for="userEmail" style="display: block; margin-bottom: 10px; color: #2c3e50; font-weight: 600; font-size: 15px;">Email <span style="color: #e74c3c;">*</span></label>
+                        <input type="email" id="userEmail" class="form-control" style="width: 100%; padding: 14px 18px; border: 2px solid #e0e0e0; border-radius: 10px; font-size: 16px; transition: all 0.3s; background: white;" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="userPhone" style="display: block; margin-bottom: 10px; color: #2c3e50; font-weight: 600; font-size: 15px;">Телефон</label>
+                        <input type="tel" id="userPhone" class="form-control" style="width: 100%; padding: 14px 18px; border: 2px solid #e0e0e0; border-radius: 10px; font-size: 16px; transition: all 0.3s; background: white;">
+                    </div>
+                </div>
+                
+                <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin-bottom: 25px;">
+                    <div class="form-group">
+                        <label for="userAddress" style="display: block; margin-bottom: 10px; color: #2c3e50; font-weight: 600; font-size: 15px;">Адрес</label>
+                        <input type="text" id="userAddress" class="form-control" style="width: 100%; padding: 14px 18px; border: 2px solid #e0e0e0; border-radius: 10px; font-size: 16px; transition: all 0.3s; background: white;">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="userRole" style="display: block; margin-bottom: 10px; color: #2c3e50; font-weight: 600; font-size: 15px;">Роль <span style="color: #e74c3c;">*</span></label>
+                        <select id="userRole" class="form-control" style="width: 100%; padding: 14px 18px; border: 2px solid #e0e0e0; border-radius: 10px; font-size: 16px; transition: all 0.3s; background: white; appearance: none; background-image: url('data:image/svg+xml;charset=UTF-8,%3csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3e%3cpolyline points=%226 9 12 15 18 9%22%3e%3c/polyline%3e%3c/svg%3e'); background-repeat: no-repeat; background-position: right 15px center; background-size: 20px; padding-right: 50px; cursor: pointer;" required>
+                            <option value="">Выберите роль</option>
+                            <option value="Менеджер">Менеджер</option>
+                            <option value="Клиент">Клиент</option>
+                            <option value="Складской работник">Складской работник</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row" style="margin-bottom: 25px;">
+                    <div class="form-group">
+                        <label for="userStatus" style="display: block; margin-bottom: 10px; color: #2c3e50; font-weight: 600; font-size: 15px;">Статус <span style="color: #e74c3c;">*</span></label>
+                        <select id="userStatus" class="form-control" style="width: 100%; padding: 14px 18px; border: 2px solid #e0e0e0; border-radius: 10px; font-size: 16px; transition: all 0.3s; background: white; appearance: none; background-image: url('data:image/svg+xml;charset=UTF-8,%3csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3e%3cpolyline points=%226 9 12 15 18 9%22%3e%3c/polyline%3e%3c/svg%3e'); background-repeat: no-repeat; background-position: right 15px center; background-size: 20px; padding-right: 50px; cursor: pointer;" required>
+                            <option value="1">Активен</option>
+                            <option value="0">Неактивен</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-actions" style="display: flex; justify-content: flex-end; gap: 15px; margin-top: 40px; padding-top: 25px; border-top: 1px solid #f0f0f0;">
+                    <button type="button" class="btn-secondary" onclick="closeUserModal()" style="background: #95a5a6; color: white; border: none; padding: 14px 30px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s;">Отмена</button>
+                    <button type="submit" class="btn-primary" id="submitBtn" style="background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); color: white; border: none; padding: 14px 30px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s; display: flex; align-items: center; gap: 10px;">Сохранить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Уведомления -->
+    <div id="notification" class="notification" style="display: none;"></div>
+
+    <script>
+        let currentUser = null;
+        let users = [];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const userStr = localStorage.getItem('user');
+            
+            if (!userStr) {
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            currentUser = JSON.parse(userStr);
+            
+            if (currentUser.role !== 'Директор') {
+                alert('Доступ запрещен. Только директор может заходить на эту страницу.');
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            updateUserInfo();
+            updateCurrentTime();
+            setInterval(updateCurrentTime, 60000); // Обновлять время каждую минуту
+            
+            loadUsers();
+        });
+
+        function updateCurrentTime() {
+            const now = new Date();
+            const utc7Time = new Date(now.getTime() + (7 * 60 * 60 * 1000));
+            const timeString = utc7Time.toLocaleTimeString('ru-RU', { 
+                hour: '2-digit', 
+                minute: '2-digit',
+                second: '2-digit'
+            });
+            const dateString = utc7Time.toLocaleDateString('ru-RU');
+            
+            document.getElementById('currentTime').textContent = `Текущее время (UTC+7): ${dateString} ${timeString}`;
+        }
+
+        function updateUserInfo() {
+            document.getElementById('userName').textContent = currentUser.firstName;
+            
+            const userBadge = document.getElementById('currentUserBadge');
+            userBadge.innerHTML = `
+                <span>👤 ${currentUser.firstName} ${currentUser.lastName}</span>
+                <span style="margin-left: 10px; background: rgba(255,255,255,0.3); padding: 4px 12px; border-radius: 15px; font-size: 13px;">
+                    ${currentUser.role} (ID: ${currentUser.id})
+                </span>
+            `;
+        }
+
+        function logout() {
+            if (confirm('Вы уверены, что хотите выйти из системы?')) {
+                localStorage.removeItem('user');
+                localStorage.removeItem('token');
+                window.location.href = 'login.html';
+            }
+        }
+
+        async function loadUsers() {
+            const tbody = document.getElementById('usersTableBody');
+            
+            try {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="8" style="text-align: center; padding: 50px;">
+                            <div style="color: #7f8c8d; font-size: 16px;">Загрузка пользователей...</div>
+                        </td>
+                    </tr>
+                `;
+                
+                const response = await fetch('/api/users');
+                
+                if (!response.ok) {
+                    throw new Error('Ошибка загрузки данных');
+                }
+                
+                const data = await response.json();
+                users = data;
+                
+                if (users.length === 0) {
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="8" style="text-align: center; padding: 50px;">
+                                <div style="color: #7f8c8d;">Нет пользователей в системе</div>
+                            </td>
+                        </tr>
+                    `;
+                    updateStats();
+                    return;
+                }
+                
+                renderUsersTable();
+                updateStats();
+                
+            } catch (error) {
+                console.error('Ошибка:', error);
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="8" style="text-align: center; padding: 50px; color: #e74c3c;">
+                            Ошибка загрузки данных. Проверьте подключение к серверу.
+                        </td>
+                    </tr>
+                `;
+            }
+        }
+
+        function renderUsersTable() {
+            const tbody = document.getElementById('usersTableBody');
+            tbody.innerHTML = '';
+            
+            users.forEach(user => {
+                const isCurrentUser = user.user_id === currentUser.id;
+                const row = document.createElement('tr');
+                
+                let roleClass = '';
+                switch(user.role_name) {
+                    case 'Директор': roleClass = 'role-director'; break;
+                    case 'Менеджер': roleClass = 'role-manager'; break;
+                    case 'Клиент': roleClass = 'role-client'; break;
+                    case 'Складской работник': roleClass = 'role-warehouse'; break;
+                }
+                
+                // Конвертируем время в UTC+7
+                const date = new Date(user.created_at);
+                const utc7Date = new Date(date.getTime() + (7 * 60 * 60 * 1000));
+                const formattedDate = utc7Date.toLocaleDateString('ru-RU') + ' ' + 
+                                     utc7Date.toLocaleTimeString('ru-RU', {hour: '2-digit', minute:'2-digit'});
+                
+                row.innerHTML = `
+                    <td><strong>${user.user_id}</strong></td>
+                    <td><strong>${user.login}</strong>${isCurrentUser ? ' (Вы)' : ''}</td>
+                    <td>${user.first_name} ${user.last_name}</td>
+                    <td>${user.email}</td>
+                    <td>
+                        <span class="role-badge ${roleClass}">
+                            ${user.role_name}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="status-badge ${user.is_active ? 'status-active' : 'status-inactive'}">
+                            ${user.is_active ? 'Активен' : 'Неактивен'}
+                        </span>
+                    </td>
+                    <td>${formattedDate}</td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn-edit" onclick="editUser(${user.user_id})" ${isCurrentUser ? 'disabled title="Нельзя редактировать себя"' : ''}>
+                                <span>✏️</span> Редактировать
+                            </button>
+                            <button class="btn-toggle" onclick="toggleUserStatus(${user.user_id})" ${isCurrentUser ? 'disabled title="Нельзя менять статус себе"' : ''}>
+                                <span>🔄</span> ${user.is_active ? 'Деактивировать' : 'Активировать'}
+                            </button>
+                            <button class="btn-delete" onclick="deleteUser(${user.user_id})" ${isCurrentUser ? 'disabled title="Нельзя удалить себя"' : user.role_name === 'Директор' ? 'disabled title="Нельзя удалить директора"' : ''}>
+                                <span>🗑️</span> Удалить
+                            </button>
+                        </div>
+                    </td>
+                `;
+                
+                tbody.appendChild(row);
+            });
+        }
+
+        function updateStats() {
+            const total = users.length;
+            const active = users.filter(u => u.is_active).length;
+            const managers = users.filter(u => u.role_name === 'Менеджер').length;
+            const warehouse = users.filter(u => u.role_name === 'Складской работник').length;
+            
+            document.getElementById('totalUsers').textContent = total;
+            document.getElementById('activeUsers').textContent = active;
+            document.getElementById('managerUsers').textContent = managers;
+            document.getElementById('warehouseUsers').textContent = warehouse;
+        }
+
+        function manageUsers() {
+            document.querySelector('.users-management').scrollIntoView({ 
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+
+        function openAddUserModal() {
+            document.getElementById('modalTitle').textContent = '👤 Добавить пользователя';
+            document.getElementById('userId').value = '';
+            document.getElementById('userForm').reset();
+            document.getElementById('userStatus').value = '1';
+            document.getElementById('userRole').innerHTML = `
+                <option value="">Выберите роль</option>
+                <option value="Менеджер">Менеджер</option>
+                <option value="Клиент">Клиент</option>
+                <option value="Складской работник">Складской работник</option>
+            `;
+            document.getElementById('submitBtn').textContent = 'Создать пользователя';
+            document.getElementById('userModal').style.display = 'flex';
+        }
+
+        async function editUser(userId) {
+            const user = users.find(u => u.user_id === userId);
+            if (!user) return;
+            
+            document.getElementById('modalTitle').textContent = '✏️ Редактировать пользователя';
+            document.getElementById('userId').value = user.user_id;
+            document.getElementById('userLogin').value = user.login;
+            document.getElementById('userPassword').value = '';
+            document.getElementById('userPassword').required = false;
+            document.getElementById('userFirstName').value = user.first_name;
+            document.getElementById('userLastName').value = user.last_name;
+            document.getElementById('userEmail').value = user.email;
+            document.getElementById('userPhone').value = user.phone || '';
+            document.getElementById('userAddress').value = user.address || '';
+            document.getElementById('userStatus').value = user.is_active ? '1' : '0';
+            
+            const roleSelect = document.getElementById('userRole');
+            if (user.role_name === 'Директор') {
+                roleSelect.disabled = true;
+                roleSelect.innerHTML = `<option value="Директор" selected>Директор</option>`;
+            } else {
+                roleSelect.disabled = false;
+                roleSelect.innerHTML = `
+                    <option value="">Выберите роль</option>
+                    <option value="Менеджер" ${user.role_name === 'Менеджер' ? 'selected' : ''}>Менеджер</option>
+                    <option value="Клиент" ${user.role_name === 'Клиент' ? 'selected' : ''}>Клиент</option>
+                    <option value="Складской работник" ${user.role_name === 'Складской работник' ? 'selected' : ''}>Складской работник</option>
+                `;
+            }
+            
+            document.getElementById('submitBtn').textContent = 'Сохранить изменения';
+            document.getElementById('userModal').style.display = 'flex';
+        }
+
+        function closeUserModal() {
+            document.getElementById('userModal').style.display = 'none';
+            document.getElementById('userForm').reset();
+        }
+
+        async function saveUser() {
+            const userId = document.getElementById('userId').value;
+            const isEditMode = !!userId;
+            
+            const userData = {
+                login: document.getElementById('userLogin').value.trim(),
+                password: document.getElementById('userPassword').value,
+                firstName: document.getElementById('userFirstName').value.trim(),
+                lastName: document.getElementById('userLastName').value.trim(),
+                email: document.getElementById('userEmail').value.trim(),
+                phone: document.getElementById('userPhone').value.trim() || '',
+                address: document.getElementById('userAddress').value.trim() || '',
+                role: document.getElementById('userRole').value,
+                isActive: document.getElementById('userStatus').value === '1'
+            };
+            
+            if (!userData.login || !userData.firstName || !userData.lastName || !userData.email || !userData.role) {
+                showNotification('Все обязательные поля должны быть заполнены', 'error');
+                return;
+            }
+            
+            if (!isEditMode && !userData.password) {
+                showNotification('Пароль обязателен при создании пользователя', 'error');
+                return;
+            }
+            
+            try {
+                let response, result;
+                
+                if (isEditMode) {
+                    userData.userId = userId;
+                    response = await fetch('/api/users/update', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(userData)
+                    });
+                } else {
+                    response = await fetch('/api/users/create', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(userData)
+                    });
+                }
+                
+                result = await response.json();
+                
+                if (result.success) {
+                    showNotification(result.message, 'success');
+                    closeUserModal();
+                    loadUsers();
+                } else {
+                    showNotification(result.message, 'error');
+                }
+                
+            } catch (error) {
+                console.error('Ошибка:', error);
+                showNotification('Ошибка соединения с сервером', 'error');
+            }
+        }
+
+        async function toggleUserStatus(userId) {
+            const user = users.find(u => u.user_id === userId);
+            if (!user) return;
+            
+            // Нельзя деактивировать самого себя
+            if (user.user_id === currentUser.id) {
+                showNotification('Нельзя изменить статус самому себе', 'error');
+                return;
+            }
+            
+            const newStatus = !user.is_active;
+            const action = newStatus ? 'активирован' : 'деактивирован';
+            
+            if (!confirm(`Вы уверены, что хотите ${newStatus ? 'активировать' : 'деактивировать'} пользователя ${user.login}?`)) {
+                return;
+            }
+            
+            try {
+                const response = await fetch('/api/users/update', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        userId: user.user_id,
+                        login: user.login,
+                        firstName: user.first_name,
+                        lastName: user.last_name,
+                        email: user.email,
+                        phone: user.phone || '',
+                        address: user.address || '',
+                        role: user.role_name,
+                        isActive: newStatus
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    showNotification(`Пользователь ${user.login} успешно ${action}`, 'success');
+                    loadUsers();
+                } else {
+                    showNotification(result.message, 'error');
+                }
+                
+            } catch (error) {
+                console.error('Ошибка:', error);
+                showNotification('Ошибка соединения с сервером', 'error');
+            }
+        }
+
+        async function deleteUser(userId) {
+            const user = users.find(u => u.user_id === userId);
+            if (!user) return;
+            
+            if (user.user_id === currentUser.id) {
+                showNotification('Нельзя удалить самого себя', 'error');
+                return;
+            }
+            
+            if (user.role_name === 'Директор') {
+                showNotification('Нельзя удалить директора', 'error');
+                return;
+            }
+            
+            if (!confirm(`Вы уверены, что хотите удалить пользователя ${user.login} (${user.first_name} ${user.last_name})?\nЭто действие нельзя отменить!`)) {
+                return;
+            }
+            
+            try {
+                const response = await fetch('/api/users/delete', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ userId: user.user_id })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    showNotification(`Пользователь ${user.login} успешно удален`, 'success');
+                    loadUsers();
+                } else {
+                    showNotification(result.message, 'error');
+                }
+                
+            } catch (error) {
+                console.error('Ошибка:', error);
+                showNotification('Ошибка соединения с сервером', 'error');
+            }
+        }
+
+        function downloadReport() {
+            window.open('/api/reports/pdf', '_blank');
+            showNotification('Отчет формируется и будет скачан автоматически', 'info');
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.getElementById('notification');
+            notification.innerHTML = `
+                <span>${type === 'success' ? '✅' : type === 'error' ? '❌' : 'ℹ️'}</span>
+                <span>${message}</span>
+            `;
+            notification.className = `notification notification-${type}`;
+            notification.style.display = 'flex';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 4000);
+        }
+
+        window.onclick = function(event) {
+            const userModal = document.getElementById('userModal');
+            if (event.target === userModal) {
+                closeUserModal();
+            }
+        };
+    </script>
+</body>
+</html>

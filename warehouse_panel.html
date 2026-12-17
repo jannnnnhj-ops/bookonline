@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель складского рабочего - Книга Онлайн</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .logo h1 {
+            color: #2c3e50;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 28px;
+        }
+        
+        .user-info {
+            color: #7f8c8d;
+            margin-bottom: 10px;
+        }
+        
+        .btn-logout {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-logout:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+        }
+        
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: #f39c12;
+            box-shadow: 0 15px 40px rgba(243, 156, 18, 0.15);
+        }
+        
+        .card h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .permissions {
+            list-style: none;
+        }
+        
+        .permissions li {
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .permissions li:last-child {
+            border-bottom: none;
+        }
+        
+        .permissions li:before {
+            content: "✅";
+            font-size: 14px;
+        }
+        
+        .card.active {
+            border-color: #f39c12;
+            background: linear-gradient(135deg, #fffaf0 0%, #fef9e7 100%);
+        }
+        
+        .card.active h2 {
+            color: #f39c12;
+        }
+        
+        .quick-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            border-top: 4px solid #f39c12;
+        }
+        
+        .stat-number {
+            font-size: 36px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            color: #7f8c8d;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 20px 30px;
+            border-radius: 12px;
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            z-index: 1002;
+            animation: slideIn 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            min-width: 300px;
+            max-width: 400px;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        .notification-info {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            border-left: 5px solid #856404;
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div>
+                    <div class="logo">
+                        <h1>📦 Панель складского рабочего</h1>
+                    </div>
+                    <div class="user-info" id="userInfo">Загрузка...</div>
+                </div>
+                <button class="btn-logout" onclick="logout()">
+                    <span>🚪</span> Выход из системы
+                </button>
+            </div>
+        </header>
+        
+        <div class="quick-stats">
+            <div class="stat-card">
+                <div class="stat-number" id="totalOrders">0</div>
+                <div class="stat-label">Заказов на сборку</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="lowStockBooks">0</div>
+                <div class="stat-label">Товаров мало на складе</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalBooks">0</div>
+                <div class="stat-label">Всего книг на складе</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="todayOrders">0</div>
+                <div class="stat-label">Заказов сегодня</div>
+            </div>
+        </div>
+        
+        <div class="dashboard">
+            <div class="card active" onclick="manageOrders()">
+                <h2>📦 Управление заказами</h2>
+                <ul class="permissions">
+                    <li>Просмотр всех заказов</li>
+                    <li>Изменение статуса заказов</li>
+                    <li>Сборка и упаковка заказов</li>
+                    <li>Отметка о передаче в доставку</li>
+                    <li>Контроль выполнения заказов</li>
+                </ul>
+            </div>
+            
+            <div class="card active" onclick="manageInventory()">
+                <h2>📊 Учет товаров на складе</h2>
+                <ul class="permissions">
+                    <li>Списание товара при отгрузке</li>
+                    <li>Учет поступающего товара</li>
+                    <li>Контроль остатков на складе</li>
+                    <li>Сканирование книг при приемке</li>
+                    <li>Отчеты по движению товара</li>
+                </ul>
+            </div>
+            
+            <div class="card active" onclick="viewCustomers()">
+                <h2>👥 Просмотр клиентов и заказов</h2>
+                <ul class="permissions">
+                    <li>Просмотр клиентской базы</li>
+                    <li>Просмотр истории заказов</li>
+                    <li>Поиск заказов по клиентам</li>
+                    <li>Контроль выполнения заказов</li>
+                    <li>Изменение статусов заказов</li>
+                </ul>
+            </div>
+            
+            <!-- Убрана кнопка работы с каталогом -->
+        </div>
+    </div>
+    
+    <!-- Уведомления -->
+    <div id="notification" class="notification" style="display: none;"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const userStr = localStorage.getItem('user');
+            
+            if (!userStr) {
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            const user = JSON.parse(userStr);
+            
+            // Проверяем, что пользователь складской работник
+            if (user.role !== 'Складской работник') {
+                alert('Доступ запрещен. Только складской работник может заходить на эту страницу.');
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            // Обновляем информацию о пользователе с UTC+7
+            const now = new Date();
+            const utc7Time = new Date(now.getTime() + (7 * 60 * 60 * 1000));
+            const timeString = utc7Time.toLocaleTimeString('ru-RU', { 
+                hour: '2-digit', 
+                minute: '2-digit',
+                timeZone: 'UTC'
+            });
+            
+            document.getElementById('userInfo').innerHTML = `
+                <strong>${user.firstName} ${user.lastName}</strong> | ${user.email} | Роль: ${user.role}<br>
+                <small>Текущее время (UTC+7): ${timeString}</small>
+            `;
+            
+            // Загружаем статистику
+            loadStats();
+        });
+        
+        function logout() {
+            if (confirm('Вы уверены, что хотите выйти из системы?')) {
+                localStorage.removeItem('user');
+                localStorage.removeItem('token');
+                window.location.href = 'login.html';
+            }
+        }
+        
+        async function loadStats() {
+            try {
+                // Загрузка заказов
+                const ordersResponse = await fetch('/api/orders');
+                const orders = await ordersResponse.json();
+                
+                // Загрузка книг
+                const booksResponse = await fetch('/api/books');
+                const books = await booksResponse.json();
+                
+                // Обновление статистики с учетом UTC+7
+                const now = new Date();
+                const utc7Date = new Date(now.getTime() + (7 * 60 * 60 * 1000));
+                const today = utc7Date.toISOString().split('T')[0];
+                
+                const todayOrders = orders.filter(o => {
+                    const orderDate = new Date(o.created_at);
+                    const orderUtc7Date = new Date(orderDate.getTime() + (7 * 60 * 60 * 1000));
+                    return orderUtc7Date.toISOString().split('T')[0] === today;
+                }).length;
+                
+                const lowStockBooks = books.filter(b => b.quantity < 10).length;
+                const totalBooksQuantity = books.reduce((sum, b) => sum + b.quantity, 0);
+                const ordersToProcess = orders.filter(o => o.status === 'новый' || o.status === 'в обработке').length;
+                
+                document.getElementById('totalOrders').textContent = ordersToProcess;
+                document.getElementById('lowStockBooks').textContent = lowStockBooks;
+                document.getElementById('totalBooks').textContent = totalBooksQuantity;
+                document.getElementById('todayOrders').textContent = todayOrders;
+                
+            } catch (error) {
+                console.error('Ошибка загрузки статистики:', error);
+            }
+        }
+        
+        // Функции для активных кнопок
+        function manageOrders() {
+            window.location.href = 'warehouse_orders.html';
+        }
+        
+        function manageInventory() {
+            window.location.href = 'warehouse_inventory.html';
+        }
+        
+        function viewCustomers() {
+            window.location.href = 'warehouse_customers.html';
+        }
+        
+        function showNotification(message, type = 'info') {
+            const notification = document.getElementById('notification');
+            notification.innerHTML = `
+                <span>ℹ️</span>
+                <span>${message}</span>
+            `;
+            notification.className = `notification notification-${type}`;
+            notification.style.display = 'flex';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

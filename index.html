@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Книга Онлайн - Главная</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 30px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .description {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .description h2 {
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+        
+        .description p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .login-box {
+            background: rgba(255,255,255,0.1);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            text-align: center;
+        }
+        
+        .login-box h2 {
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+        
+        .btn-login {
+            display: inline-block;
+            background: white;
+            color: #764ba2;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .btn-login:hover {
+            background: transparent;
+            color: white;
+            border-color: white;
+            transform: translateY(-5px);
+        }
+        
+        .test-users {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            margin-top: 30px;
+        }
+        
+        .test-users h3 {
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .user-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .user-card {
+            background: rgba(255,255,255,0.05);
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 4px solid;
+        }
+        
+        .user-card.director { border-color: #ffd700; }
+        .user-card.manager { border-color: #3498db; }
+        .user-card.client { border-color: #2ecc71; }
+        .user-card.warehouse { border-color: #f39c12; }
+        
+        .user-card h4 {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .user-card p {
+            margin: 5px 0;
+            font-family: monospace;
+            background: rgba(0,0,0,0.2);
+            padding: 8px;
+            border-radius: 5px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            opacity: 0.8;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Книга Онлайн</h1>
+            <p class="tagline">Автоматизированная система управления книжным магазином</p>
+        </header>
+        
+        <div class="main-content">
+            <div class="description">
+                <h2>О системе</h2>
+                <p><strong>Книга Онлайн</strong> - современная система автоматизации бизнес-процессов интернет-магазина книг.</p>
+                <p><strong>Автоматизация:</strong> Учет товаров, управление заказами, отслеживание доставки.</p>
+                <p><strong>Ролевая система:</strong> Разные уровни доступа для директора, менеджеров, складских работников и клиентов.</p>
+                <p><strong>Безопасность:</strong> Защищенное хранение данных и система аутентификации.</p>
+                <p><strong>Аналитика:</strong> Подробная отчетность и статистика продаж.</p>
+            </div>
+            <div class="login-box">
+    <h2>Вход в систему</h2>
+    <p>Для доступа к функционалу системы необходимо авторизоваться</p>
+    <a href="login.html" class="btn-login">Войти в систему</a>
+    <div style="margin-top: 20px;">
+        <p style="margin-bottom: 10px; font-size: 0.9rem;">Или просмотрите каталог как гость:</p>
+        <a href="guest_panel.html" class="btn-login" style="background: #95a5a6;">📚 Просмотреть каталог</a>
+    </div>
+</div>
+        </div>
+        
+        <div class="test-users">
+            <h3>Тестовые пользователи:</h3>
+            <div class="user-list">
+                <div class="user-card director">
+                    <h4>Директор (суперадминистратор)</h4>
+                    <p><strong>Логин:</strong> director</p>
+                    <p><strong>Пароль:</strong> admin123</p>
+                    <p><em>Полный доступ ко всем функциям системы</em></p>
+                </div>
+                
+                <div class="user-card manager">
+                    <h4>Менеджер</h4>
+                    <p><strong>Логин:</strong> manager</p>
+                    <p><strong>Пароль:</strong> manager123</p>
+                    <p><em>Управление заказами и клиентами</em></p>
+                </div>
+                
+                <div class="user-card client">
+                    <h4>Клиент</h4>
+                    <p><strong>Логин:</strong> client</p>
+                    <p><strong>Пароль:</strong> client123</p>
+                    <p><em>Просмотр каталога и оформление заказов</em></p>
+                </div>
+                
+                <div class="user-card warehouse">
+                    <h4>Складской работник</h4>
+                    <p><strong>Логин:</strong> warehouse</p>
+                    <p><strong>Пароль:</strong> warehouse123</p>
+                    <p><em>Учет товаров и управление заказами</em></p>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p style="font-size: 0.9rem; margin-top: 10px;">Для демонстрации используйте тестовые учетные записи выше</p>
+        </footer>
+    </div>
+
+    <script>
+        // Проверяем, если уже авторизован - перенаправляем
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = localStorage.getItem('user');
+            if (user) {
+                const userData = JSON.parse(user);
+                switch(userData.role) {
+                    case 'Директор':
+                        window.location.href = 'admin_panel.html';
+                        break;
+                    case 'Менеджер':
+                        window.location.href = 'manager_panel.html';
+                        break;
+                    case 'Клиент':
+                        window.location.href = 'client_panel.html';
+                        break;
+                    case 'Складской работник':
+                        window.location.href = 'warehouse_panel.html';
+                        break;
+                }
+            }
+        });
+    </script>
+</body>
+</html>

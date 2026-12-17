@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет - Книга Онлайн</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: white;
+            border-radius: 15px;
+            padding: 20px 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .header-left {
+            flex: 1;
+        }
+        
+        .logo h1 {
+            color: #2c3e50;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 28px;
+        }
+        
+        .user-info {
+            color: #7f8c8d;
+            margin-bottom: 10px;
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .user-menu {
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+        }
+        
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            padding: 15px 0;
+            min-width: 250px;
+            z-index: 1000;
+            display: none;
+        }
+        
+        .dropdown-menu.show {
+            display: block;
+        }
+        
+        .dropdown-item {
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .dropdown-item:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .dropdown-divider {
+            height: 1px;
+            background: #f0f0f0;
+            margin: 8px 0;
+        }
+        
+        .notification-count {
+            background: #e74c3c;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: bold;
+            margin-left: auto;
+        }
+        
+        .btn-logout {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-logout:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+        }
+        
+        .cart-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .cart-btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        .cart-count {
+            background: #e74c3c;
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .catalog-btn {
+            background: #2ecc71;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .catalog-btn:hover {
+            background: #27ae60;
+            transform: translateY(-2px);
+        }
+        
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        @media (max-width: 1024px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+        
+        .card h2 {
+            color: #2c3e50;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 24px;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 15px;
+        }
+        
+        /* Секция корзины */
+        .cart-items {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #f0f0f0;
+            transition: background-color 0.3s;
+        }
+        
+        .cart-item:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+        
+        .cart-item-info {
+            flex: 1;
+        }
+        
+        .cart-item-title {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .cart-item-author {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        
+        .cart-item-price {
+            color: #27ae60;
+            font-weight: 600;
+        }
+        
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .quantity-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .quantity {
+            min-width: 40px;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .remove-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s;
+        }
+        
+        .remove-btn:hover {
+            background: #c0392b;
+        }
+        
+        .cart-total {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 2px solid #f0f0f0;
+            text-align: right;
+        }
+        
+        .total-amount {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        
+        .checkout-btn {
+            background: #2ecc71;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s;
+            width: 100%;
+        }
+        
+        .checkout-btn:hover {
+            background: #27ae60;
+            transform: translateY(-2px);
+        }
+        
+        /* Секция заказов */
+        .orders-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .order-item {
+            padding: 20px;
+            border-bottom: 1px solid #f0f0f0;
+            transition: all 0.3s;
+        }
+        
+        .order-item:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .order-item:last-child {
+            border-bottom: none;
+        }
+        
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .order-number {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .order-date {
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+        
+        .order-status {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+        
+        .status-new {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+        
+        .status-processing {
+            background: #fff3e0;
+            color: #f57c00;
+        }
+        
+        .status-shipped {
+            background: #e8f5e9;
+            color: #388e3c;
+        }
+        
+        .status-delivered {
+            background: #f1f8e9;
+            color: #689f38;
+        }
+        
+        .status-cancelled {
+            background: #ffebee;
+            color: #d32f2f;
+        }
+        
+        .order-details {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        
+        /* Каталог книг */
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .book-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .book-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .book-cover {
+            height: 180px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 48px;
+        }
+        
+        .book-info {
+            padding: 20px;
+        }
+        
+        .book-title {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 16px;
+            line-height: 1.3;
+        }
+        
+        .book-author {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        
+        .book-price {
+            color: #27ae60;
+            font-weight: 600;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+        
+        .add-to-cart-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            width: 100%;
+            transition: all 0.3s;
+        }
+        
+        .add-to-cart-btn:hover {
+            background: #2980b9;
+        }
+        
+        /* Модальное окно для настроек */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .modal-title {
+            color: #2c3e50;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: #7f8c8d;
+        }
+        
+        /* Уведомления */
+        .notification-item {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #3498db;
+            background: #f8f9fa;
+            position: relative;
+        }
+        
+        .notification-item.unread {
+            background: #e3f2fd;
+            border-left-color: #1976d2;
+        }
+        
+        .notification-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .notification-title {
+            font-weight: 600;
+            color: #2c3e50;
+            flex: 1;
+        }
+        
+        .notification-time {
+            color: #95a5a6;
+            font-size: 12px;
+            margin-left: 15px;
+        }
+        
+        .notification-message {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+        
+        .notification-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+        }
+        
+        .notification-type {
+            font-size: 12px;
+            padding: 3px 10px;
+            border-radius: 15px;
+            background: #e0e0e0;
+            color: #666;
+        }
+        
+        .notification-type.order {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+        
+        .notification-type.message {
+            background: #f3e5f5;
+            color: #7b1fa2;
+        }
+        
+        .notification-type.info {
+            background: #e8f5e9;
+            color: #388e3c;
+        }
+        
+        .delete-notification {
+            background: none;
+            border: none;
+            color: #e74c3c;
+            cursor: pointer;
+            font-size: 14px;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        
+        .delete-notification:hover {
+            background: #ffebee;
+        }
+        
+        .mark-read-btn {
+            background: none;
+            border: none;
+            color: #3498db;
+            cursor: pointer;
+            font-size: 12px;
+            padding: 3px 8px;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        
+        .mark-read-btn:hover {
+            background: #e3f2fd;
+        }
+        
+        .notifications-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .mark-all-read-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .mark-all-read-btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        .empty-notifications {
+            text-align: center;
+            padding: 40px;
+            color: #7f8c8d;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+        
+        .save-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        .save-btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        /* Всплывающее уведомление */
+        .floating-notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 20px 30px;
+            border-radius: 12px;
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            z-index: 1002;
+            animation: slideIn 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            min-width: 300px;
+            max-width: 400px;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        .notification-info {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            border-left: 5px solid #0c5460;
+        }
+        
+        .notification-success {
+            background: linear-gradient(135deg, #27ae60 0%, #219653 100%);
+            border-left: 5px solid #155724;
+        }
+        
+        .notification-warning {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            border-left: 5px solid #856404;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-left">
+                <div class="logo">
+                    <h1>👤 Личный кабинет</h1>
+                </div>
+                <div class="user-info" id="userInfo">Загрузка...</div>
+            </div>
+            <div class="header-right">
+                <button class="catalog-btn" onclick="showCatalog()">
+                    <span>📚</span> Каталог книг
+                </button>
+                <button class="cart-btn" onclick="showCartSection()">
+                    <span>🛒</span> Корзина
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <div class="user-menu" onclick="toggleUserMenu()">
+                    <div class="user-avatar" id="userAvatar">C</div>
+                    <div class="dropdown-menu" id="userDropdown">
+                        <div class="dropdown-item" onclick="openProfileModal()">
+                            <span>⚙️</span> Настройки профиля
+                        </div>
+                        <div class="dropdown-item" onclick="openNotificationsModal()">
+                            <span>🔔</span> Уведомления
+                            <span class="notification-count" id="notificationCount">0</span>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <div class="dropdown-item" onclick="logout()">
+                            <span>🚪</span> Выход из системы
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <div class="dashboard">
+            <!-- Левая колонка -->
+            <div>
+                <!-- Корзина -->
+                <div class="card" id="cartSection">
+                    <h2>🛒 Моя корзина</h2>
+                    <div class="cart-items" id="cartItems">
+                        <div style="text-align: center; padding: 40px; color: #7f8c8d;">
+                            Корзина пуста. Добавьте книги из каталога!
+                        </div>
+                    </div>
+                    <div class="cart-total">
+                        <div class="total-amount" id="cartTotal">0 руб.</div>
+                        <button class="checkout-btn" onclick="checkout()">Оформить заказ</button>
+                    </div>
+                </div>
+                
+                <!-- Мои заказы -->
+                <div class="card">
+                    <h2>📋 Мои заказы</h2>
+                    <div class="orders-list" id="ordersList">
+                        <div style="text-align: center; padding: 40px; color: #7f8c8d;">
+                            У вас пока нет заказов
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Правая колонка -->
+            <div>
+                <!-- Каталог книг -->
+                <div class="card" id="catalogSection" style="display: none;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                        <h2 style="border-bottom: none; padding-bottom: 0; margin-bottom: 0;">📚 Каталог книг</h2>
+                        <button class="catalog-btn" onclick="hideCatalog()" style="background: #95a5a6;">
+                            <span>←</span> Вернуться
+                        </button>
+                    </div>
+                    <div class="books-grid" id="booksGrid">
+                        <!-- Книги будут загружены здесь -->
+                    </div>
+                </div>
+                
+                <!-- Рекомендации -->
+                <div class="card" id="recommendationsSection">
+                    <h2>🎯 Рекомендации для вас</h2>
+                    <div class="books-grid" id="recommendationsGrid">
+                        <!-- Рекомендации будут загружены здесь -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Модальное окно настроек профиля -->
+    <div class="modal" id="profileModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">⚙️ Настройки профиля</div>
+                <button class="close-modal" onclick="closeProfileModal()">&times;</button>
+            </div>
+            <form id="profileForm">
+                <div class="form-group">
+                    <label for="profileEmail">Email</label>
+                    <input type="email" id="profileEmail" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="profilePhone">Телефон</label>
+                    <input type="tel" id="profilePhone" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="profileAddress">Адрес доставки</label>
+                    <textarea id="profileAddress" class="form-control" rows="3"></textarea>
+                </div>
+                <button type="button" class="save-btn" onclick="saveProfile()">Сохранить изменения</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Модальное окно уведомлений -->
+    <div class="modal" id="notificationsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">🔔 Уведомления</div>
+                <button class="close-modal" onclick="closeNotificationsModal()">&times;</button>
+            </div>
+            <div class="notifications-actions">
+                <button class="mark-all-read-btn" onclick="markAllAsRead()">
+                    <span>✓</span> Пометить все как прочитанные
+                </button>
+                <div style="color: #7f8c8d; font-size: 14px;">
+                    <span id="unreadCount">0</span> непрочитанных
+                </div>
+            </div>
+            <div id="notificationsList">
+                <!-- Уведомления будут загружены здесь -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- Всплывающее уведомление -->
+    <div id="floatingNotification" class="floating-notification" style="display: none;"></div>
+
+    <script>
+        let currentUser = null;
+        let cart = [];
+        let books = [];
+        let notifications = [];
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            const userStr = localStorage.getItem('user');
+            
+            if (!userStr) {
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            currentUser = JSON.parse(userStr);
+            
+            if (currentUser.role !== 'Клиент') {
+                alert('Доступ запрещен. Только клиент может заходить на эту страницу.');
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            // Обновляем информацию о пользователе
+            document.getElementById('userInfo').innerHTML = `
+                <strong>${currentUser.firstName} ${currentUser.lastName}</strong> | ${currentUser.email} | Роль: ${currentUser.role}
+            `;
+            
+            // Обновляем аватар
+            document.getElementById('userAvatar').textContent = 
+                currentUser.firstName.charAt(0).toUpperCase() + currentUser.lastName.charAt(0).toUpperCase();
+            
+            // Загружаем данные
+            loadCart();
+            loadBooks();
+            loadOrders();
+            loadNotifications();
+            
+            // Запускаем опрос уведомлений
+            startNotificationPolling();
+        });
+        
+        function toggleUserMenu() {
+            const dropdown = document.getElementById('userDropdown');
+            dropdown.classList.toggle('show');
+        }
+        
+        // Закрытие меню при клике вне его
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('userDropdown');
+            const userMenu = document.querySelector('.user-menu');
+            if (!userMenu.contains(event.target)) {
+                dropdown.classList.remove('show');
+            }
+        });
+        
+        function logout() {
+            if (confirm('Вы уверены, что хотите выйти из системы?')) {
+                localStorage.removeItem('user');
+                localStorage.removeItem('token');
+                localStorage.removeItem('cart');
+                window.location.href = 'index.html';
+            }
+        }
+        
+        // Работа с корзиной
+        function loadCart() {
+            const savedCart = localStorage.getItem('cart');
+            if (savedCart) {
+                cart = JSON.parse(savedCart);
+            }
+            updateCart();
+        }
+        
+        function updateCart() {
+            const cartItems = document.getElementById('cartItems');
+            const cartCount = document.getElementById('cartCount');
+            const cartTotal = document.getElementById('cartTotal');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div style="text-align: center; padding: 40px; color: #7f8c8d;">
+                        Корзина пуста. Добавьте книги из каталога!
+                    </div>
+                `;
+                cartCount.textContent = '0';
+                cartTotal.textContent = '0 руб.';
+                return;
+            }
+            
+            let total = 0;
+            let itemsHtml = '';
+            
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                itemsHtml += `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <div class="cart-item-title">${item.title}</div>
+                            <div class="cart-item-author">${item.author}</div>
+                            <div class="cart-item-price">${item.price} руб.</div>
+                        </div>
+                        <div class="cart-item-actions">
+                            <div class="quantity-control">
+                                <button class="quantity-btn" onclick="updateQuantity(${index}, -1)">-</button>
+                                <span class="quantity">${item.quantity}</span>
+                                <button class="quantity-btn" onclick="updateQuantity(${index}, 1)">+</button>
+                            </div>
+                            <button class="remove-btn" onclick="removeFromCart(${index})">Удалить</button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            cartItems.innerHTML = itemsHtml;
+            cartCount.textContent = cart.length;
+            cartTotal.textContent = `${total} руб.`;
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+        }
+        
+        function updateQuantity(index, delta) {
+            const newQuantity = cart[index].quantity + delta;
+            if (newQuantity < 1) {
+                removeFromCart(index);
+            } else {
+                cart[index].quantity = newQuantity;
+                updateCart();
+                showNotification('Количество товара изменено', 'info');
+            }
+        }
+        
+        function removeFromCart(index) {
+            const itemTitle = cart[index].title;
+            cart.splice(index, 1);
+            updateCart();
+            showNotification(`Товар "${itemTitle}" удален из корзины`, 'info');
+        }
+        
+        function addToCart(book) {
+            const existingItem = cart.find(item => item.id === book.book_id);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ 
+                    id: book.book_id,
+                    title: book.title,
+                    author: book.author,
+                    price: book.price,
+                    quantity: 1 
+                });
+            }
+            
+            updateCart();
+            showNotification(`Книга "${book.title}" добавлена в корзину`, 'success');
+        }
+        
+        function showCartSection() {
+            document.getElementById('cartSection').scrollIntoView({ 
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+        
+        // Работа с книгами
+        async function loadBooks() {
+            try {
+                const response = await fetch('/api/books');
+                books = await response.json();
+                displayBooks();
+                displayRecommendations();
+            } catch (error) {
+                console.error('Ошибка загрузки книг:', error);
+            }
+        }
+        
+        function displayBooks() {
+            const booksGrid = document.getElementById('booksGrid');
+            booksGrid.innerHTML = '';
+            
+            if (books.length === 0) {
+                booksGrid.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: #7f8c8d;">
+                        Каталог книг пуст
+                    </div>
+                `;
+                return;
+            }
+            
+            books.forEach(book => {
+                const bookCard = document.createElement('div');
+                bookCard.className = 'book-card';
+                bookCard.innerHTML = `
+                    <div class="book-cover">
+                        📚
+                    </div>
+                    <div class="book-info">
+                        <div class="book-title">${book.title}</div>
+                        <div class="book-author">${book.author}</div>
+                        <div class="book-price">${book.price} руб.</div>
+                        <button class="add-to-cart-btn" onclick="addToCart(${JSON.stringify(book).replace(/"/g, '&quot;')})">
+                            Добавить в корзину
+                        </button>
+                    </div>
+                `;
+                booksGrid.appendChild(bookCard);
+            });
+        }
+        
+        function displayRecommendations() {
+            const recommendationsGrid = document.getElementById('recommendationsGrid');
+            recommendationsGrid.innerHTML = '';
+            
+            if (books.length === 0) return;
+            
+            // Берем первые 4 книги как рекомендации
+            const recommendations = books.slice(0, 4);
+            
+            recommendations.forEach(book => {
+                const bookCard = document.createElement('div');
+                bookCard.className = 'book-card';
+                bookCard.innerHTML = `
+                    <div class="book-cover">
+                        📚
+                    </div>
+                    <div class="book-info">
+                        <div class="book-title">${book.title}</div>
+                        <div class="book-author">${book.author}</div>
+                        <div class="book-price">${book.price} руб.</div>
+                        <button class="add-to-cart-btn" onclick="addToCart(${JSON.stringify(book).replace(/"/g, '&quot;')})">
+                            Добавить в корзину
+                        </button>
+                    </div>
+                `;
+                recommendationsGrid.appendChild(bookCard);
+            });
+        }
+        
+        function showCatalog() {
+            document.getElementById('catalogSection').style.display = 'block';
+            document.getElementById('recommendationsSection').style.display = 'none';
+            document.getElementById('cartSection').style.display = 'none';
+        }
+        
+        function hideCatalog() {
+            document.getElementById('catalogSection').style.display = 'none';
+            document.getElementById('recommendationsSection').style.display = 'block';
+            document.getElementById('cartSection').style.display = 'block';
+        }
+        
+        // Работа с заказами
+        async function loadOrders() {
+            try {
+                const response = await fetch(`/api/orders/user/${currentUser.id}`);
+                const orders = await response.json();
+                displayOrders(orders);
+            } catch (error) {
+                console.error('Ошибка загрузки заказов:', error);
+            }
+        }
+        
+        function displayOrders(orders) {
+            const ordersList = document.getElementById('ordersList');
+            
+            if (orders.length === 0) {
+                ordersList.innerHTML = `
+                    <div style="text-align: center; padding: 40px; color: #7f8c8d;">
+                        У вас пока нет заказов
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = '';
+            
+            orders.forEach(order => {
+                let statusClass = '';
+                let statusText = order.status;
+                
+                switch(order.status) {
+                    case 'новый': statusClass = 'status-new'; break;
+                    case 'в обработке': statusClass = 'status-processing'; break;
+                    case 'отправлен': statusClass = 'status-shipped'; break;
+                    case 'доставлен': statusClass = 'status-delivered'; break;
+                    case 'отменен': statusClass = 'status-cancelled'; break;
+                }
+                
+                const date = new Date(order.created_at);
+                const formattedDate = date.toLocaleDateString('ru-RU');
+                
+                html += `
+                    <div class="order-item">
+                        <div class="order-header">
+                            <div class="order-number">Заказ #${order.order_number}</div>
+                            <div class="order-date">${formattedDate}</div>
+                        </div>
+                        <div class="order-details">
+                            ${order.items_count} товар(а) на сумму ${order.total_amount} руб.
+                        </div>
+                        <div class="order-status ${statusClass}">
+                            ${statusText}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            ordersList.innerHTML = html;
+        }
+        
+        // Оформление заказа
+        async function checkout() {
+            if (cart.length === 0) {
+                showNotification('Корзина пуста. Добавьте товары перед оформлением заказа.', 'warning');
+                return;
+            }
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            if (confirm(`Оформить заказ на сумму ${total} руб.?`)) {
+                try {
+                    const orderData = {
+                        userId: currentUser.id,
+                        items: cart.map(item => ({
+                            bookId: item.id,
+                            quantity: item.quantity,
+                            price: item.price
+                        })),
+                        shippingAddress: currentUser.address || '',
+                        paymentMethod: 'карта'
+                    };
+                    
+                    const response = await fetch('/api/orders/create', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(orderData)
+                    });
+                    
+                    const result = await response.json();
+                    
+                    if (result.success) {
+                        showNotification('Заказ успешно оформлен!', 'success');
+                        cart = [];
+                        updateCart();
+                        loadOrders();
+                    } else {
+                        showNotification('Ошибка при оформлении заказа: ' + result.message, 'warning');
+                    }
+                } catch (error) {
+                    console.error('Ошибка:', error);
+                    showNotification('Ошибка соединения с сервером', 'warning');
+                }
+            }
+        }
+        
+        // Работа с уведомлениями
+        async function loadNotifications() {
+            try {
+                const response = await fetch(`/api/notifications/user/${currentUser.id}`);
+                notifications = await response.json();
+                updateNotificationCount();
+                displayNotifications();
+            } catch (error) {
+                console.error('Ошибка загрузки уведомлений:', error);
+            }
+        }
+        
+        function displayNotifications() {
+            const notificationsList = document.getElementById('notificationsList');
+            
+            if (notifications.length === 0) {
+                notificationsList.innerHTML = `
+                    <div class="empty-notifications">
+                        <div style="font-size: 48px; margin-bottom: 20px;">📭</div>
+                        <div style="font-size: 18px; margin-bottom: 10px;">Нет уведомлений</div>
+                        <div style="color: #95a5a6;">Здесь будут появляться уведомления о заказах и сообщениях</div>
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = '';
+            let unreadCount = 0;
+            
+            notifications.forEach(notification => {
+                const date = new Date(notification.created_at);
+                const formattedTime = date.toLocaleDateString('ru-RU') + ' ' + 
+                                      date.toLocaleTimeString('ru-RU', {hour: '2-digit', minute:'2-digit'});
+                
+                let typeClass = 'info';
+                let typeText = 'Информация';
+                
+                if (notification.type === 'order') {
+                    typeClass = 'order';
+                    typeText = 'Заказ';
+                } else if (notification.type === 'message') {
+                    typeClass = 'message';
+                    typeText = 'Сообщение';
+                }
+                
+                if (!notification.is_read) {
+                    unreadCount++;
+                }
+                
+                html += `
+                    <div class="notification-item ${!notification.is_read ? 'unread' : ''}">
+                        <div class="notification-header">
+                            <div class="notification-title">${notification.title}</div>
+                            <div class="notification-time">${formattedTime}</div>
+                        </div>
+                        <div class="notification-message">${notification.message}</div>
+                        <div class="notification-actions">
+                            <span class="notification-type ${typeClass}">${typeText}</span>
+                            <div>
+                                ${!notification.is_read ? `
+                                    <button class="mark-read-btn" onclick="markAsRead(${notification.notification_id})">
+                                        ✓ Пометить прочитанным
+                                    </button>
+                                ` : ''}
+                                <button class="delete-notification" onclick="deleteNotification(${notification.notification_id})">
+                                    🗑️ Удалить
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            notificationsList.innerHTML = html;
+            document.getElementById('unreadCount').textContent = unreadCount;
+        }
+        
+        function updateNotificationCount() {
+            const unreadCount = notifications.filter(n => !n.is_read).length;
+            document.getElementById('notificationCount').textContent = unreadCount;
+        }
+        
+        async function markAsRead(notificationId) {
+            try {
+                const response = await fetch('/api/notifications/mark-read', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ notificationId })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    // Обновляем локальные данные
+                    const notification = notifications.find(n => n.notification_id === notificationId);
+                    if (notification) {
+                        notification.is_read = 1;
+                    }
+                    updateNotificationCount();
+                    displayNotifications();
+                }
+            } catch (error) {
+                console.error('Ошибка:', error);
+            }
+        }
+        
+        async function markAllAsRead() {
+            try {
+                const response = await fetch('/api/notifications/mark-all-read', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ userId: currentUser.id })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    // Обновляем все уведомления как прочитанные
+                    notifications.forEach(notification => {
+                        notification.is_read = 1;
+                    });
+                    updateNotificationCount();
+                    displayNotifications();
+                    showNotification('Все уведомления отмечены как прочитанные', 'success');
+                }
+            } catch (error) {
+                console.error('Ошибка:', error);
+                showNotification('Ошибка при обновлении уведомлений', 'error');
+            }
+        }
+        
+        async function deleteNotification(notificationId) {
+            if (!confirm('Вы уверены, что хотите удалить это уведомление?')) {
+                return;
+            }
+            
+            try {
+                const response = await fetch('/api/notifications/delete', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ notificationId })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    // Удаляем уведомление из локального массива
+                    notifications = notifications.filter(n => n.notification_id !== notificationId);
+                    updateNotificationCount();
+                    displayNotifications();
+                    showNotification('Уведомление удалено', 'success');
+                }
+            } catch (error) {
+                console.error('Ошибка:', error);
+                showNotification('Ошибка при удалении уведомления', 'error');
+            }
+        }
+        
+        function startNotificationPolling() {
+            // Опрашиваем сервер на наличие новых уведомлений каждые 30 секунд
+            setInterval(async () => {
+                try {
+                    const oldCount = notifications.length;
+                    await loadNotifications();
+                    
+                    // Если появились новые уведомления, показываем всплывающее
+                    if (notifications.length > oldCount) {
+                        const newNotifications = notifications.slice(0, notifications.length - oldCount);
+                        if (newNotifications.length > 0) {
+                            const latestNotification = newNotifications[0];
+                            showFloatingNotification(latestNotification.title, 'info');
+                        }
+                    }
+                } catch (error) {
+                    console.error('Ошибка опроса уведомлений:', error);
+                }
+            }, 30000); // 30 секунд
+        }
+        
+        function openProfileModal() {
+            document.getElementById('profileEmail').value = currentUser.email;
+            document.getElementById('profilePhone').value = currentUser.phone || '';
+            document.getElementById('profileAddress').value = currentUser.address || '';
+            document.getElementById('profileModal').style.display = 'flex';
+        }
+        
+        function closeProfileModal() {
+            document.getElementById('profileModal').style.display = 'none';
+        }
+        
+        function openNotificationsModal() {
+            document.getElementById('notificationsModal').style.display = 'flex';
+        }
+        
+        function closeNotificationsModal() {
+            document.getElementById('notificationsModal').style.display = 'none';
+        }
+        
+        function saveProfile() {
+            // В реальном приложении здесь был бы запрос на сервер
+            showNotification('Изменения профиля сохранены', 'success');
+            closeProfileModal();
+        }
+        
+        // Всплывающие уведомления
+        function showNotification(message, type = 'info') {
+            const notification = document.getElementById('floatingNotification');
+            
+            let icon = 'ℹ️';
+            if (type === 'success') icon = '✅';
+            if (type === 'warning') icon = '⚠️';
+            
+            notification.innerHTML = `
+                <span>${icon}</span>
+                <span>${message}</span>
+            `;
+            notification.className = `floating-notification notification-${type}`;
+            notification.style.display = 'flex';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 4000);
+        }
+        
+        function showFloatingNotification(message, type = 'info') {
+            const notification = document.getElementById('floatingNotification');
+            
+            let icon = '🔔';
+            if (type === 'success') icon = '✅';
+            if (type === 'warning') icon = '⚠️';
+            
+            notification.innerHTML = `
+                <span>${icon}</span>
+                <span>${message}</span>
+            `;
+            notification.className = `floating-notification notification-${type}`;
+            notification.style.display = 'flex';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 4000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Управление каталогом - Книга Онлайн</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #4a6491 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo h1 {
+            font-size: 28px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn-back {
+            background: #95a5a6;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-right: 15px;
+        }
+
+        .btn-back:hover {
+            background: #7f8c8d;
+            transform: translateY(-2px);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 30px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 25px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .section-header h2 {
+            color: #2c3e50;
+            font-size: 26px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(52, 152, 219, 0.3);
+        }
+
+        .books-table-container {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            margin-bottom: 40px;
+            overflow-x: auto;
+        }
+
+        .books-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1200px;
+        }
+
+        .books-table th {
+            background: #f8f9fa;
+            padding: 18px;
+            text-align: left;
+            font-weight: 600;
+            color: #2c3e50;
+            border-bottom: 2px solid #e0e0e0;
+            font-size: 15px;
+        }
+
+        .books-table td {
+            padding: 18px;
+            border-bottom: 1px solid #f0f0f0;
+            vertical-align: middle;
+        }
+
+        .books-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .books-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .book-cover {
+            width: 60px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+
+        .book-title {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .book-author {
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+
+        .price-badge {
+            background: #d5f4e6;
+            color: #27ae60;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .quantity-badge {
+            background: #e3f2fd;
+            color: #1976d2;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .category-badge {
+            background: #f3e5f5;
+            color: #7b1fa2;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-edit, .btn-delete {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            min-width: 100px;
+            justify-content: center;
+        }
+
+        .btn-edit {
+            background: #3498db;
+            color: white;
+        }
+
+        .btn-edit:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        .btn-delete {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 20px 30px;
+            border-radius: 12px;
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            z-index: 1002;
+            animation: slideIn 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            min-width: 300px;
+            max-width: 400px;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .notification-success {
+            background: linear-gradient(135deg, #27ae60 0%, #219653 100%);
+            border-left: 5px solid #155724;
+        }
+
+        .notification-error {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            border-left: 5px solid #721c24;
+        }
+
+        .notification-info {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            border-left: 5px solid #0c5460;
+        }
+
+        /* Модальное окно */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .modal-title {
+            color: #2c3e50;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: #7f8c8d;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-top: 40px;
+            padding-top: 25px;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .btn-secondary {
+            background: #95a5a6;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        @media (max-width: 768px) {
+            .header-content, .container {
+                padding: 0 20px;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .books-table {
+                min-width: 1000px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <h1>📚 Управление каталогом</h1>
+            </div>
+            <div>
+                <button class="btn-back" onclick="goBack()">
+                    <span>←</span> Назад
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <div class="container">
+        <div class="section-header">
+            <h2>📚 Каталог книг</h2>
+            <button class="btn-primary" onclick="openAddBookModal()">
+                <span>➕</span> Добавить книгу
+            </button>
+        </div>
+
+        <div class="books-table-container">
+            <table class="books-table">
+                <thead>
+                    <tr>
+                        <th>Обложка</th>
+                        <th>Название и автор</th>
+                        <th>ISBN</th>
+                        <th>Цена</th>
+                        <th>Количество</th>
+                        <th>Категория</th>
+                        <th>Дата добавления</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody id="booksTableBody">
+                    <tr>
+                        <td colspan="8" style="text-align: center; padding: 50px;">
+                            <div style="color: #7f8c8d; font-size: 16px;">Загрузка книг...</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Модальное окно добавления/редактирования книги -->
+    <div class="modal" id="bookModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title" id="modalTitle">📖 Добавить книгу</div>
+                <button class="close-modal" onclick="closeBookModal()">&times;</button>
+            </div>
+            
+            <form id="bookForm" onsubmit="event.preventDefault(); saveBook();">
+                <input type="hidden" id="bookId">
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="bookTitle">Название <span style="color: #e74c3c;">*</span></label>
+                        <input type="text" id="bookTitle" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="bookAuthor">Автор <span style="color: #e74c3c;">*</span></label>
+                        <input type="text" id="bookAuthor" class="form-control" required>
+                    </div>
+                </div>
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="bookIsbn">ISBN</label>
+                        <input type="text" id="bookIsbn" class="form-control">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="bookCategory">Категория</label>
+                        <select id="bookCategory" class="form-control">
+                            <option value="">Выберите категорию</option>
+                            <option value="Классика">Классика</option>
+                            <option value="Фантастика">Фантастика</option>
+                            <option value="Фэнтези">Фэнтези</option>
+                            <option value="Детектив">Детектив</option>
+                            <option value="Роман">Роман</option>
+                            <option value="Детская литература">Детская литература</option>
+                            <option value="Научная литература">Научная литература</option>
+                            <option value="Бизнес">Бизнес</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="bookPrice">Цена (руб.) <span style="color: #e74c3c;">*</span></label>
+                        <input type="number" id="bookPrice" class="form-control" min="0" step="0.01" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="bookQuantity">Количество <span style="color: #e74c3c;">*</span></label>
+                        <input type="number" id="bookQuantity" class="form-control" min="0" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="bookDescription">Описание</label>
+                    <textarea id="bookDescription" class="form-control" rows="4"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="bookCover">URL обложки</label>
+                    <input type="text" id="bookCover" class="form-control" placeholder="https://example.com/book-cover.jpg">
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeBookModal()">Отмена</button>
+                    <button type="submit" class="btn-primary" id="submitBtn">Сохранить книгу</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Уведомления -->
+    <div id="notification" class="notification" style="display: none;"></div>
+
+    <script>
+        let books = [];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const userStr = localStorage.getItem('user');
+            
+            if (!userStr) {
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            const user = JSON.parse(userStr);
+            
+            // Проверяем, что пользователь менеджер или директор
+            if (user.role !== 'Менеджер' && user.role !== 'Директор') {
+                alert('Доступ запрещен. Только менеджер или директор может заходить на эту страницу.');
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            loadBooks();
+        });
+
+        function goBack() {
+            window.history.back();
+        }
+
+        async function loadBooks() {
+            const tbody = document.getElementById('booksTableBody');
+            
+            try {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="8" style="text-align: center; padding: 50px;">
+                            <div style="color: #7f8c8d; font-size: 16px;">Загрузка книг...</div>
+                        </td>
+                    </tr>
+                `;
+                
+                const response = await fetch('/api/books');
+                
+                if (!response.ok) {
+                    throw new Error('Ошибка загрузки данных');
+                }
+                
+                books = await response.json();
+                
+                if (books.length === 0) {
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="8" style="text-align: center; padding: 50px;">
+                                <div style="color: #7f8c8d;">Каталог книг пуст</div>
+                            </td>
+                        </tr>
+                    `;
+                    return;
+                }
+                
+                renderBooksTable();
+                
+            } catch (error) {
+                console.error('Ошибка:', error);
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="8" style="text-align: center; padding: 50px; color: #e74c3c;">
+                            Ошибка загрузки данных. Проверьте подключение к серверу.
+                        </td>
+                    </tr>
+                `;
+            }
+        }
+
+        function renderBooksTable() {
+            const tbody = document.getElementById('booksTableBody');
+            tbody.innerHTML = '';
+            
+            books.forEach(book => {
+                const row = document.createElement('tr');
+                
+                const date = new Date(book.created_at);
+                const formattedDate = date.toLocaleDateString('ru-RU');
+                
+                row.innerHTML = `
+                    <td>
+                        <div class="book-cover">📚</div>
+                    </td>
+                    <td>
+                        <div class="book-title">${book.title}</div>
+                        <div class="book-author">${book.author}</div>
+                    </td>
+                    <td>${book.isbn || '-'}</td>
+                    <td>
+                        <span class="price-badge">${book.price} руб.</span>
+                    </td>
+                    <td>
+                        <span class="quantity-badge">${book.quantity} шт.</span>
+                    </td>
+                    <td>
+                        <span class="category-badge">${book.category || 'Без категории'}</span>
+                    </td>
+                    <td>${formattedDate}</td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn-edit" onclick="editBook(${book.book_id})">
+                                <span>✏️</span> Редактировать
+                            </button>
+                            <button class="btn-delete" onclick="deleteBook(${book.book_id})">
+                                <span>🗑️</span> Удалить
+                            </button>
+                        </div>
+                    </td>
+                `;
+                
+                tbody.appendChild(row);
+            });
+        }
+
+        function openAddBookModal() {
+            document.getElementById('modalTitle').textContent = '📖 Добавить книгу';
+            document.getElementById('bookId').value = '';
+            document.getElementById('bookForm').reset();
+            document.getElementById('submitBtn').textContent = 'Сохранить книгу';
+            document.getElementById('bookModal').style.display = 'flex';
+        }
+
+        async function editBook(bookId) {
+            const book = books.find(b => b.book_id === bookId);
+            if (!book) return;
+            
+            document.getElementById('modalTitle').textContent = '✏️ Редактировать книгу';
+            document.getElementById('bookId').value = book.book_id;
+            document.getElementById('bookTitle').value = book.title;
+            document.getElementById('bookAuthor').value = book.author;
+            document.getElementById('bookIsbn').value = book.isbn || '';
+            document.getElementById('bookPrice').value = book.price;
+            document.getElementById('bookQuantity').value = book.quantity;
+            document.getElementById('bookDescription').value = book.description || '';
+            document.getElementById('bookCategory').value = book.category || '';
+            document.getElementById('bookCover').value = book.cover_image || '';
+            document.getElementById('submitBtn').textContent = 'Сохранить изменения';
+            
+            document.getElementById('bookModal').style.display = 'flex';
+        }
+
+        function closeBookModal() {
+            document.getElementById('bookModal').style.display = 'none';
+            document.getElementById('bookForm').reset();
+        }
+
+        async function saveBook() {
+            const bookId = document.getElementById('bookId').value;
+            const isEditMode = !!bookId;
+            
+            const bookData = {
+                title: document.getElementById('bookTitle').value.trim(),
+                author: document.getElementById('bookAuthor').value.trim(),
+                isbn: document.getElementById('bookIsbn').value.trim(),
+                price: parseFloat(document.getElementById('bookPrice').value),
+                quantity: parseInt(document.getElementById('bookQuantity').value),
+                description: document.getElementById('bookDescription').value.trim(),
+                category: document.getElementById('bookCategory').value,
+                cover_image: document.getElementById('bookCover').value.trim()
+            };
+            
+            if (!bookData.title || !bookData.author || !bookData.price || isNaN(bookData.price)) {
+                showNotification('Название, автор и цена обязательны', 'error');
+                return;
+            }
+            
+            if (bookData.price < 0) {
+                showNotification('Цена не может быть отрицательной', 'error');
+                return;
+            }
+            
+            if (bookData.quantity < 0) {
+                showNotification('Количество не может быть отрицательным', 'error');
+                return;
+            }
+            
+            try {
+                let response, result;
+                const url = isEditMode ? '/api/books/update' : '/api/books/create';
+                
+                if (isEditMode) {
+                    bookData.bookId = bookId;
+                }
+                
+                response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(bookData)
+                });
+                
+                result = await response.json();
+                
+                if (result.success) {
+                    showNotification(result.message, 'success');
+                    closeBookModal();
+                    loadBooks();
+                } else {
+                    showNotification(result.message, 'error');
+                }
+                
+            } catch (error) {
+                console.error('Ошибка:', error);
+                showNotification('Ошибка соединения с сервером', 'error');
+            }
+        }
+
+        async function deleteBook(bookId) {
+            const book = books.find(b => b.book_id === bookId);
+            if (!book) return;
+            
+            if (!confirm(`Вы уверены, что хотите удалить книгу "${book.title}" (${book.author})?\nЭто действие нельзя отменить!`)) {
+                return;
+            }
+            
+            try {
+                const response = await fetch('/api/books/delete', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ bookId: book.book_id })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    showNotification(`Книга "${book.title}" успешно удалена`, 'success');
+                    loadBooks();
+                } else {
+                    showNotification(result.message, 'error');
+                }
+                
+            } catch (error) {
+                console.error('Ошибка:', error);
+                showNotification('Ошибка соединения с сервером', 'error');
+            }
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.getElementById('notification');
+            notification.innerHTML = `
+                <span>${type === 'success' ? '✅' : type === 'error' ? '❌' : 'ℹ️'}</span>
+                <span>${message}</span>
+            `;
+            notification.className = `notification notification-${type}`;
+            notification.style.display = 'flex';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 4000);
+        }
+
+        window.onclick = function(event) {
+            const bookModal = document.getElementById('bookModal');
+            if (event.target === bookModal) {
+                closeBookModal();
+            }
+        };
+    </script>
+</body>
+</html>

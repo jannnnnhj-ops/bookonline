@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Управление заказами - Склад - Книга Онлайн</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #4a6491 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo h1 {
+            font-size: 28px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn-back {
+            background: #95a5a6;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-right: 15px;
+        }
+
+        .btn-back:hover {
+            background: #7f8c8d;
+            transform: translateY(-2px);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 30px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 25px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .section-header h2 {
+            color: #2c3e50;
+            font-size: 26px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .filters {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .filter-select {
+            padding: 10px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            background: white;
+            font-size: 14px;
+            cursor: pointer;
+            min-width: 150px;
+        }
+
+        .orders-table-container {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            margin-bottom: 40px;
+            overflow-x: auto;
+        }
+
+        .orders-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1300px;
+        }
+
+        .orders-table th {
+            background: #f8f9fa;
+            padding: 18px;
+            text-align: left;
+            font-weight: 600;
+            color: #2c3e50;
+            border-bottom: 2px solid #e0e0e0;
+            font-size: 15px;
+        }
+
+        .orders-table td {
+            padding: 18px;
+            border-bottom: 1px solid #f0f0f0;
+            vertical-align: middle;
+        }
+
+        .orders-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .orders-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .order-number {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .customer-info {
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .customer-name {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .customer-email {
+            color: #7f8c8d;
+        }
+
+        .status-badge {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-block;
+            min-width: 100px;
+            text-align: center;
+        }
+
+        .status-new {
+            background: #e3f2fd;
+            color: #1976d2;
+            border: 1px solid #bbdefb;
+        }
+
+        .status-processing {
+            background: #fff3e0;
+            color: #f57c00;
+            border: 1px solid #ffe0b2;
+        }
+
+        .status-shipped {
+            background: #e8f5e9;
+            color: #388e3c;
+            border: 1px solid #c8e6c9;
+        }
+
+        .status-delivered {
+            background: #f1f8e9;
+            color: #689f38;
+            border: 1px solid #dcedc8;
+        }
+
+        .status-cancelled {
+            background: #ffebee;
+            color: #d32f2f;
+            border: 1px solid #ffcdd2;
+        }
+
+        .status-packing {
+            background: #f3e5f5;
+            color: #7b1fa2;
+            border: 1px solid #e1bee7;
+        }
+
+        .amount-badge {
+            background: #d5f4e6;
+            color: #27ae60;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .items-badge {
+            background: #e3f2fd;
+            color: #1976d2;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn-view, .btn-update, .btn-scan {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            min-width: 120px;
+            justify-content: center;
+        }
+
+        .btn-view {
+            background: #3498db;
+            color: white;
+        }
+
+        .btn-view:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        .btn-update {
+            background: #f39c12;
+            color: white;
+        }
+
+        .btn-update:hover {
+            background: #e67e22;
+            transform: translateY(-2px);
+        }
+
+        .btn-scan {
+            background: #2ecc71;
+            color: white;
+        }
+
+        .btn-scan:hover {
+            background: #27ae60;
+            transform: translateY(-2px);
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 20px 30px;
+            border-radius: 12px;
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            z-index: 1002;
+            animation: slideIn 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            min-width: 300px;
+            max-width: 400px;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .notification-success {
+            background: linear-gradient(135deg, #27ae60 0%, #219653 100%);
+            border-left: 5px solid #155724;
+        }
+
+        .notification-error {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            border-left: 5px solid #721c24;
+        }
+
+        .notification-info {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            border-left: 5px solid #0c5460;
+        }
+
+        /* Модальное окно */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .modal-title {
+            color: #2c3e50;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: #7f8c8d;
+        }
+
+        .order-details {
+            margin-bottom: 30px;
+        }
+
+        .detail-row {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 15px;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #7f8c8d;
+        }
+
+        .detail-value {
+            color: #2c3e50;
+        }
+
+        .order-items {
+            margin-top: 30px;
+        }
+
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .items-table th {
+            background: #f8f9fa;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            color: #2c3e50;
+            border-bottom: 2px solid #e0e0e0;
+            font-size: 14px;
+        }
+
+        .items-table td {
+            padding: 12px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .status-select {
+            padding: 8px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            background: white;
+            font-size: 14px;
+            cursor: pointer;
+            min-width: 200px;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-top: 40px;
+            padding-top: 25px;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .btn-secondary {
+            background: #95a5a6;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .scanning-section {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .scan-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #3498db;
+            border-radius: 8px;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .scanned-items {
+            margin-top: 20px;
+        }
+
+        .scanned-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .header-content, .container {
+                padding: 0 20px;
+            }
+            
+            .filters {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .orders-table {
+                min-width: 1100px;
+            }
+            
+            .detail-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <h1>📦 Управление заказами (Склад)</h1>
+            </div>
+            <div>
+                <button class="btn-back" onclick="goBack()">
+                    <span>←</span> Назад
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <div class="container">
+        <div class="section-header">
+            <h2>📋 Список заказов для обработки</h2>
+            <div class="filters">
+                <select class="filter-select" id="statusFilter" onchange="filterOrders()">
+                    <option value="">Все статусы</option>
+                    <option value="новый">Новые</option>
+                    <option value="в обработке">В обработке</option>
+                    <option value="собирается">Собирается</option>
+                    <option value="упакован">Упакован</option>
+                    <option value="отправлен">Отправленные</option>
+                    <option value="доставлен">Доставленные</option>
+                </select>
+                <select class="filter-select" id="sortFilter" onchange="sortOrders()">
+                    <option value="newest">Сначала новые</option>
+                    <option value="oldest">Сначала старые</option>
+                    <option value="priority">По приоритету</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="orders-table-container">
+            <table class="orders-table">
+                <thead>
+                    <tr>
+                        <th>Номер заказа</th>
+                        <th>Клиент</th>
+                        <th>Дата</th>
+                        <th>Статус</th>
+                        <th>Сумма</th>
+                        <th>Товары</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody id="ordersTableBody">
+                    <tr>
+                        <td colspan="7" style="text-align: center; padding: 50px;">
+                            <div style="color: #7f8c8d; font-size: 16px;">Загрузка заказов...</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Модальное окно деталей заказа -->
+    <div class="modal" id="orderModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title" id="modalTitle">📦 Детали заказа</div>
+                <button class="close-modal" onclick="closeOrderModal()">&times;</button>
+            </div>
+            
+            <div class="order-details" id="orderDetails">
+                <!-- Детали заказа будут загружены здесь -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно изменения статуса -->
+    <div class="modal" id="statusModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">🔄 Изменить статус заказа</div>
+                <button class="close-modal" onclick="closeStatusModal()">&times;</button>
+            </div>
+            
+            <div class="order-details">
+                <div class="detail-row">
+                    <div class="detail-label">Номер заказа:</div>
+                    <div class="detail-value" id="statusOrderNumber"></div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Текущий статус:</div>
+                    <div class="detail-value" id="currentStatus"></div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Новый статус:</div>
+                    <div class="detail-value">
+                        <select class="status-select" id="newStatus">
+                            <option value="новый">Новый</option>
+                            <option value="в обработке">В обработке</option>
+                            <option value="собирается">Собирается</option>
+                            <option value="упакован">Упакован</option>
+                            <option value="отправлен">Отправлен</option>
+                            <option value="доставлен">Доставлен</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-actions">
+                <button type="button" class="btn-secondary" onclick="closeStatusModal()">Отмена</button>
+                <button type="button" class="btn-update" onclick="updateOrderStatus()">Обновить статус</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно сканирования товара -->
+    <div class="modal" id="scanModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">📱 Сканирование товара</div>
+                <button class="close-modal" onclick="closeScanModal()">&times;</button>
+            </div>
+            
+            <div class="order-details">
+                <div class="detail-row">
+                    <div class="detail-label">Номер заказа:</div>
+                    <div class="detail-value" id="scanOrderNumber"></div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Клиент:</div>
+                    <div class="detail-value" id="scanCustomerName"></div>
+                </div>
+                
+                <div class="scanning-section">
+                    <h4>Сканирование штрих-кодов:</h4>
+                    <input type="text" class="scan-input" id="scanInput" placeholder="Отсканируйте штрих-код книги" autofocus>
+                    <div class="scanned-items" id="scannedItems">
+                        <!-- Отсканированные товары будут здесь -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-actions">
+                <button type="button" class="btn-secondary" onclick="closeScanModal()">Отмена</button>
+                <button type="button" class="btn-scan" onclick="completeScanning()">Завершить сканирование</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Уведомления -->
+    <div id="notification" class="notification" style="display: none;"></div>
+
+    <script>
+        let orders = [];
+        let currentOrderId = null;
+        let scannedItems = [];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const userStr = localStorage.getItem('user');
+            
+            if (!userStr) {
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            const user = JSON.parse(userStr);
+            
+            // Проверяем, что пользователь складской работник
+            if (user.role !== 'Складской работник') {
+                alert('Доступ запрещен. Только складской работник может заходить на эту страницу.');
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            loadOrders();
+            
+            // Обработка сканирования
+            document.getElementById('scanInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    processScannedCode(this.value);
+                    this.value = '';
+                }
+            });
+        });
+
+        function goBack() {
+            window.location.href = 'warehouse_panel.html';
+        }
+
+        async function loadOrders() {
+            const tbody = document.getElementById('ordersTableBody');
+            
+            try {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" style="text-align: center; padding: 50px;">
+                            <div style="color: #7f8c8d; font-size: 16px;">Загрузка заказов...</div>
+                        </td>
+                    </tr>
+                `;
+                
+                const response = await fetch('/api/orders');
+                
+                if (!response.ok) {
+                    throw new Error('Ошибка загрузки данных');
+                }
+                
+                orders = await response.json();
+                
+                if (orders.length === 0) {
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="7" style="text-align: center; padding: 50px;">
+                                <div style="color: #7f8c8d;">Нет заказов</div>
+                            </td>
+                        </tr>
+                    `;
+                    return;
+                }
+                
+                renderOrdersTable();
+                
+            } catch (error) {
+                console.error('Ошибка:', error);
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" style="text-align: center; padding: 50px; color: #e74c3c;">
+                            Ошибка загрузки данных. Проверьте подключение к серверу.
+                        </td>
+                    </tr>
+                `;
+            }
+        }
+
+        function renderOrdersTable() {
+            const tbody = document.getElementById('ordersTableBody');
+            tbody.innerHTML = '';
+            
+            // Сортируем заказы по приоритету: новые -> в обработке -> собирается -> другие
+            orders.sort((a, b) => {
+                const priority = {
+                    'новый': 1,
+                    'в обработке': 2,
+                    'собирается': 3,
+                    'упакован': 4,
+                    'отправлен': 5,
+                    'доставлен': 6,
+                    'отменен': 7
+                };
+                
+                return (priority[a.status] || 8) - (priority[b.status] || 8);
+            });
+            
+            orders.forEach(order => {
+                const row = document.createElement('tr');
+                
+                const date = new Date(order.created_at);
+                const formattedDate = date.toLocaleDateString('ru-RU') + ' ' + 
+                                     date.toLocaleTimeString('ru-RU', {hour: '2-digit', minute:'2-digit'});
+                
+                let statusClass = '';
+                let statusText = order.status;
+                
+                switch(order.status) {
+                    case 'новый': statusClass = 'status-new'; break;
+                    case 'в обработке': statusClass = 'status-processing'; break;
+                    case 'собирается': statusClass = 'status-packing'; break;
+                    case 'упакован': statusClass = 'status-processing'; break;
+                    case 'отправлен': statusClass = 'status-shipped'; break;
+                    case 'доставлен': statusClass = 'status-delivered'; break;
+                    case 'отменен': statusClass = 'status-cancelled'; break;
+                }
+                
+                row.innerHTML = `
+                    <td>
+                        <div class="order-number">#${order.order_number}</div>
+                    </td>
+                    <td>
+                        <div class="customer-info">
+                            <div class="customer-name">${order.first_name || 'Не указано'} ${order.last_name || ''}</div>
+                            <div class="customer-email">${order.email || 'Не указан'}</div>
+                        </div>
+                    </td>
+                    <td>${formattedDate}</td>
+                    <td>
+                        <span class="status-badge ${statusClass}">
+                            ${statusText}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="amount-badge">${order.total_amount} руб.</span>
+                    </td>
+                    <td>
+                        <span class="items-badge">${order.items_count || 0} шт.</span>
+                    </td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn-view" onclick="viewOrder(${order.order_id})">
+                                <span>👁️</span> Просмотр
+                            </button>
+                            <button class="btn-update" onclick="openStatusModal(${order.order_id})">
+                                <span>🔄</span> Статус
+                            </button>
+                            <button class="btn-scan" onclick="openScanModal(${order.order_id})">
+                                <span>📱</span> Сканировать
+                            </button>
+                        </div>
+                    </td>
+                `;
+                
+                tbody.appendChild(row);
+            });
+        }
+
+        function filterOrders() {
+            const statusFilter = document.getElementById('statusFilter').value;
+            const filteredOrders = statusFilter 
+                ? orders.filter(order => order.status === statusFilter)
+                : orders;
+            
+            renderFilteredOrders(filteredOrders);
+        }
+
+        function sortOrders() {
+            const sortFilter = document.getElementById('sortFilter').value;
+            let sortedOrders = [...orders];
+            
+            switch(sortFilter) {
+                case 'newest':
+                    sortedOrders.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+                    break;
+                case 'oldest':
+                    sortedOrders.sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
+                    break;
+                case 'priority':
+                    // Уже отсортировано по приоритету в renderOrdersTable
+                    break;
+            }
+            
+            renderFilteredOrders(sortedOrders);
+        }
+
+        function renderFilteredOrders(filteredOrders) {
+            const tbody = document.getElementById('ordersTableBody');
+            tbody.innerHTML = '';
+            
+            if (filteredOrders.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" style="text-align: center; padding: 50px;">
+                            <div style="color: #7f8c8d;">Заказы не найдены</div>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            filteredOrders.forEach(order => {
+                const row = document.createElement('tr');
+                
+                const date = new Date(order.created_at);
+                const formattedDate = date.toLocaleDateString('ru-RU') + ' ' + 
+                                     date.toLocaleTimeString('ru-RU', {hour: '2-digit', minute:'2-digit'});
+                
+                let statusClass = '';
+                let statusText = order.status;
+                
+                switch(order.status) {
+                    case 'новый': statusClass = 'status-new'; break;
+                    case 'в обработке': statusClass = 'status-processing'; break;
+                    case 'собирается': statusClass = 'status-packing'; break;
+                    case 'упакован': statusClass = 'status-processing'; break;
+                    case 'отправлен': statusClass = 'status-shipped'; break;
+                    case 'доставлен': statusClass = 'status-delivered'; break;
+                    case 'отменен': statusClass = 'status-cancelled'; break;
+                }
+                
+                row.innerHTML = `
+                    <td>
+                        <div class="order-number">#${order.order_number}</div>
+                    </td>
+                    <td>
+                        <div class="customer-info">
+                            <div class="customer-name">${order.first_name || 'Не указано'} ${order.last_name || ''}</div>
+                            <div class="customer-email">${order.email || 'Не указан'}</div>
+                        </div>
+                    </td>
+                    <td>${formattedDate}</td>
+                    <td>
+                        <span class="status-badge ${statusClass}">
+                            ${statusText}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="amount-badge">${order.total_amount} руб.</span>
+                    </td>
+                    <td>
+                        <span class="items-badge">${order.items_count || 0} шт.</span>
+                    </td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn-view" onclick="viewOrder(${order.order_id})">
+                                <span>👁️</span> Просмотр
+                            </button>
+                            <button class="btn-update" onclick="openStatusModal(${order.order_id})">
+                                <span>🔄</span> Статус
+                            </button>
+                            <button class="btn-scan" onclick="openScanModal(${order.order_id})">
+                                <span>📱</span> Сканировать
+                            </button>
+                        </div>
+                    </td>
+                `;
+                
+                tbody.appendChild(row);
+            });
+        }
+
+        async function viewOrder(orderId) {
+            try {
+                const order = orders.find(o => o.order_id === orderId);
+                if (!order) return;
+                
+                // Загружаем детали заказа
+                const itemsResponse = await fetch(`/api/orders/${orderId}/items`);
+                const items = await itemsResponse.json();
+                
+                const date = new Date(order.created_at);
+                const formattedDate = date.toLocaleDateString('ru-RU') + ' ' + 
+                                     date.toLocaleTimeString('ru-RU', {hour: '2-digit', minute:'2-digit'});
+                
+                let itemsHtml = '';
+                if (items.length > 0) {
+                    itemsHtml = `
+                        <h3 style="margin-top: 30px; margin-bottom: 15px; color: #2c3e50;">Товары в заказе:</h3>
+                        <table class="items-table">
+                            <thead>
+                                <tr>
+                                    <th>Товар</th>
+                                    <th>Количество</th>
+                                    <th>Цена</th>
+                                    <th>Сумма</th>
+                                    <th>Штрих-код</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${items.map(item => `
+                                    <tr>
+                                        <td>
+                                            <div style="font-weight: 600;">${item.title}</div>
+                                            <div style="color: #7f8c8d; font-size: 14px;">${item.author}</div>
+                                        </td>
+                                        <td>${item.quantity} шт.</td>
+                                        <td>${item.price} руб.</td>
+                                        <td>${item.price * item.quantity} руб.</td>
+                                        <td>${item.isbn || 'Нет'}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    `;
+                }
+                
+                document.getElementById('orderDetails').innerHTML = `
+                    <div class="detail-row">
+                        <div class="detail-label">Номер заказа:</div>
+                        <div class="detail-value">#${order.order_number}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Клиент:</div>
+                        <div class="detail-value">${order.first_name || 'Не указано'} ${order.last_name || ''} (${order.email || 'Не указан'})</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Дата заказа:</div>
+                        <div class="detail-value">${formattedDate}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Статус:</div>
+                        <div class="detail-value">${order.status}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Сумма:</div>
+                        <div class="detail-value">${order.total_amount} руб.</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Адрес доставки:</div>
+                        <div class="detail-value">${order.shipping_address || 'Не указан'}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Способ оплаты:</div>
+                        <div class="detail-value">${order.payment_method || 'Не указан'}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Примечания:</div>
+                        <div class="detail-value">${order.notes || 'Нет примечаний'}</div>
+                    </div>
+                    ${itemsHtml}
+                `;
+                
+                document.getElementById('modalTitle').textContent = `📦 Заказ #${order.order_number}`;
+                document.getElementById('orderModal').style.display = 'flex';
+                
+            } catch (error) {
+                console.error('Ошибка:', error);
+                showNotification('Ошибка загрузки деталей заказа', 'error');
+            }
+        }
+
+        function closeOrderModal() {
+            document.getElementById('orderModal').style.display = 'none';
+        }
+
+        function openStatusModal(orderId) {
+            const order = orders.find(o => o.order_id === orderId);
+            if (!order) return;
+            
+            currentOrderId = orderId;
+            document.getElementById('statusOrderNumber').textContent = `#${order.order_number}`;
+            document.getElementById('currentStatus').textContent = order.status;
+            document.getElementById('newStatus').value = order.status;
+            document.getElementById('statusModal').style.display = 'flex';
+        }
+
+        function closeStatusModal() {
+            document.getElementById('statusModal').style.display = 'none';
+            currentOrderId = null;
+        }
+
+        function openScanModal(orderId) {
+            const order = orders.find(o => o.order_id === orderId);
+            if (!order) return;
+            
+            currentOrderId = orderId;
+            scannedItems = [];
+            
+            document.getElementById('scanOrderNumber').textContent = `#${order.order_number}`;
+            document.getElementById('scanCustomerName').textContent = `${order.first_name || ''} ${order.last_name || ''}`;
+            document.getElementById('scannedItems').innerHTML = '<div style="color: #7f8c8d; text-align: center; padding: 20px;">Отсканируйте первую книгу...</div>';
+            document.getElementById('scanInput').value = '';
+            document.getElementById('scanModal').style.display = 'flex';
+            document.getElementById('scanInput').focus();
+        }
+
+        function closeScanModal() {
+            document.getElementById('scanModal').style.display = 'none';
+            currentOrderId = null;
+            scannedItems = [];
+        }
+
+        async function processScannedCode(code) {
+            if (!code.trim()) return;
+            
+            try {
+                // Здесь должна быть логика проверки штрих-кода
+                // Для демонстрации просто добавляем отсканированный товар
+                
+                // Получаем информацию о заказе
+                const order = orders.find(o => o.order_id === currentOrderId);
+                if (!order) return;
+                
+                // Получаем товары заказа
+                const itemsResponse = await fetch(`/api/orders/${currentOrderId}/items`);
+                const items = await itemsResponse.json();
+                
+                // Ищем книгу по ISBN или названию
+                const foundBook = items.find(item => 
+                    item.isbn === code || 
+                    item.title.toLowerCase().includes(code.toLowerCase())
+                );
+                
+                if (foundBook) {
+                    // Проверяем, не отсканировали ли уже эту книгу
+                    const alreadyScanned = scannedItems.find(item => item.book_id === foundBook.book_id);
+                    
+                    if (alreadyScanned) {
+                        alreadyScanned.scanned_quantity = (alreadyScanned.scanned_quantity || 0) + 1;
+                    } else {
+                        scannedItems.push({
+                            book_id: foundBook.book_id,
+                            title: foundBook.title,
+                            author: foundBook.author,
+                            required_quantity: foundBook.quantity,
+                            scanned_quantity: 1
+                        });
+                    }
+                    
+                    updateScannedItemsDisplay();
+                    
+                    // Проверяем, все ли товары отсканированы
+                    checkScanCompletion();
+                    
+                } else {
+                    showNotification(`Товар с кодом "${code}" не найден в заказе`, 'error');
+                }
+                
+            } catch (error) {
+                console.error('Ошибка обработки штрих-кода:', error);
+                showNotification('Ошибка обработки штрих-кода', 'error');
+            }
+        }
+
+        function updateScannedItemsDisplay() {
+            const scannedItemsDiv = document.getElementById('scannedItems');
+            
+            if (scannedItems.length === 0) {
+                scannedItemsDiv.innerHTML = '<div style="color: #7f8c8d; text-align: center; padding: 20px;">Отсканируйте первую книгу...</div>';
+                return;
+            }
+            
+            let html = '';
+            scannedItems.forEach(item => {
+                const status = item.scanned_quantity >= item.required_quantity ? '✅' : '⏳';
+                html += `
+                    <div class="scanned-item">
+                        <div>
+                            <div style="font-weight: 600;">${item.title}</div>
+                            <div style="color: #7f8c8d; font-size: 14px;">${item.author}</div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div>${item.scanned_quantity} из ${item.required_quantity} ${status}</div>
+                            <div style="font-size: 12px; color: #7f8c8d;">Отсканировано</div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            scannedItemsDiv.innerHTML = html;
+        }
+
+        function checkScanCompletion() {
+            if (!currentOrderId) return;
+            
+            const order = orders.find(o => o.order_id === currentOrderId);
+            if (!order) return;
+            
+            // Получаем общее количество отсканированных товаров
+            const totalScanned = scannedItems.reduce((sum, item) => sum + item.scanned_quantity, 0);
+            
+            // Здесь можно добавить логику проверки полноты сканирования
+            // Например, сравнить с order.items_count
+        }
+
+        function completeScanning() {
+            if (scannedItems.length === 0) {
+                showNotification('Нет отсканированных товаров', 'error');
+                return;
+            }
+            
+            // Обновляем статус заказа на "Собирается" или "Упакован"
+            if (confirm('Завершить сканирование и обновить статус заказа?')) {
+                updateOrderStatus('собирается');
+                closeScanModal();
+                showNotification('Сканирование завершено. Статус заказа обновлен.', 'success');
+            }
+        }
+
+        async function updateOrderStatus() {
+            const newStatus = document.getElementById('newStatus').value;
+            
+            if (!currentOrderId || !newStatus) {
+                showNotification('Ошибка: не указан статус', 'error');
+                return;
+            }
+            
+            try {
+                const response = await fetch('/api/orders/update-status', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        orderId: currentOrderId,
+                        status: newStatus
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    showNotification('Статус заказа успешно обновлен', 'success');
+                    closeStatusModal();
+                    loadOrders(); // Перезагружаем список заказов
+                } else {
+                    showNotification(result.message, 'error');
+                }
+                
+            } catch (error) {
+                console.error('Ошибка:', error);
+                showNotification('Ошибка соединения с сервером', 'error');
+            }
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.getElementById('notification');
+            notification.innerHTML = `
+                <span>${type === 'success' ? '✅' : type === 'error' ? '❌' : 'ℹ️'}</span>
+                <span>${message}</span>
+            `;
+            notification.className = `notification notification-${type}`;
+            notification.style.display = 'flex';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 4000);
+        }
+
+        window.onclick = function(event) {
+            const orderModal = document.getElementById('orderModal');
+            const statusModal = document.getElementById('statusModal');
+            const scanModal = document.getElementById('scanModal');
+            
+            if (event.target === orderModal) {
+                closeOrderModal();
+            }
+            if (event.target === statusModal) {
+                closeStatusModal();
+            }
+            if (event.target === scanModal) {
+                closeScanModal();
+            }
+        };
+    </script>
+</body>
+</html>
